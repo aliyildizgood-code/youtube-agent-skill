@@ -205,13 +205,25 @@ class Packaging(unittest.TestCase):
         for d in ("yt-chapters", "yt-retention"):
             self.same("yt-edit/transcript.py", f"{d}/transcript.py")
         self.same("yt-script/hooks.json", "yt-viral/hooks.json")
+        for d in ("yt-shorts", "yt-audit"):
+            self.same("yt-script/hookscore.py", f"{d}/hookscore.py")
+            self.same("yt-script/hooks.json", f"{d}/hooks.json")
+        self.same("yt-package/title.py", "yt-audit/title.py")
+
+    def test_no_skill_points_into_another_folder(self):
+        for skill in sorted(os.listdir(SK)):
+            with open(os.path.join(SK, skill, "SKILL.md"), encoding="utf-8") as f:
+                self.assertNotIn("../", f.read(), f"{skill}/SKILL.md reaches outside its own folder")
 
     def test_each_skill_runs_when_copied_alone(self):
         for skill, script, args in [("yt-chapters", "chapters.py", ["t.srt"]),
                                     ("yt-retention", "retention.py", ["r.csv", "--transcript", "t.srt"]),
                                     ("yt-viral", "swipe.py", ["c.json"]),
                                     ("yt-edit", "deadair.py", ["t.srt"]),
-                                    ("yt-script", "hookscore.py", ["--hook", "You lose 40% fast, why?"])]:
+                                    ("yt-script", "hookscore.py", ["--hook", "You lose 40% fast, why?"]),
+                                    ("yt-shorts", "hookscore.py", ["--hook", "You lose 40% fast, why?"]),
+                                    ("yt-audit", "hookscore.py", ["--hook", "You lose 40% fast, why?"]),
+                                    ("yt-audit", "title.py", ["--title", "I lost 40 dollars"])]:
             with tempfile.TemporaryDirectory() as d:
                 dest = os.path.join(d, skill)
                 shutil.copytree(os.path.join(SK, skill), dest)
