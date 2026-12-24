@@ -77,8 +77,8 @@ python3 skills/yt-retention/retention.py retention.csv         # where they left
 python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
 ```
 
-Each skill folder is self-contained: the shared transcript parser and `hooks.json` are copied into
-the skills that use them, so you can install any one of them alone. Run the tests with
+Each skill folder is self-contained: the shared transcript parser, `hookscore.py`, `title.py` and
+`hooks.json` are copied into the skills that use them, so you can install any one of them alone. Run the tests with
 `python3 -m unittest discover -s tests`; after editing a shared file run `tests/sync.sh`.
 
 ## The fine print
